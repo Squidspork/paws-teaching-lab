@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Order lab · Paws Teaching Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{font:100%/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f6ef;color:#133634;--line:#d0dbd2;--cta:#096b58;--mint:#bcf0d0}
+body{width:min(68rem,92%);margin:auto}
+header,footer,.row,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+header,footer{padding:1.2rem 0;border-bottom:1px solid var(--line)}
+header strong{display:flex;align-items:center;gap:.6rem}header svg{width:2rem}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2{line-height:1.1;letter-spacing:-.035em}
+h1{font:normal clamp(2.5rem,1.9rem + 3vw,4rem)/1 Georgia,serif;margin-bottom:.6rem}
+h2{font-size:clamp(1.5rem,1rem + 1.4vw,2rem)}
+.row{margin:1.6rem 0 1.35rem;align-items:end}
+p,footer,dt,header span{color:#46645f}
+small,.kicker,label{font-size:.78rem;font-weight:700;letter-spacing:.075em;text-transform:uppercase}
+button,select{border:1px solid #849d93;background:white;border-radius:.8rem;font:inherit;font-weight:600;color:#133634;padding:.72rem 1rem;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#e7f7eb}
+:focus-visible{outline:3px solid #8c4619;outline-offset:3px}
+button.primary{background:var(--cta);color:white;border-color:var(--cta)}
+button.primary:hover{background:#084e42}
+[hidden]{display:none!important}
+#board{background:#fffefa;border:1px solid var(--line);display:grid;grid-template-columns:36% 1fr;border-radius:1.5rem;overflow:hidden}
+#ticket{background:#e1f3e6;padding:1.1rem 2rem 1.7rem}
+#cake{width:100%;height:11.8rem;display:block}
+#ticket h3{font-size:1.15rem;margin:.6rem 0}
+dl>div{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap;border-top:1px solid #b1d2bd;padding:.63rem 0}
+dd{font-weight:700}.changed{color:#92381f}
+#shop{padding:clamp(1.35rem,1.1rem + 2vw,2.65rem);display:flex;flex-direction:column;justify-content:center;gap:1rem;min-width:0}
+.bar{color:var(--cta)}
+#choices{display:grid;gap:.7rem}
+#choices button,.item{min-height:3.45rem;text-align:left;display:flex;align-items:center;gap:.85rem;font-size:1.09rem}
+#choices button::after{content:'';margin-left:auto;width:.5rem;height:.5rem;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.dot{width:1.3rem;height:1.3rem;border-radius:50%;flex-shrink:0;border:1px solid #13363447}
+#undo{align-self:start;border:0;text-decoration:underline;text-underline-offset:.25em;background:none;padding:.5rem .2rem}
+#tools{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+#tools label{color:#32554d}#tools select{flex:1;min-width:0}
+#example{margin:0 0 1rem;overflow-wrap:anywhere}
+#board.play{grid-template-columns:1fr 34%;grid-template-areas:"shop ticket"}
+.play #ticket{grid-area:ticket;background:#f8e7d4}
+.play dl>div{border-color:#dac5ad}
+.play #shop{grid-area:shop;gap:.9rem}
+.play #choices{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
+.item{border:1px solid #bdcac1;border-radius:.75rem;padding:.55rem .85rem;font-weight:650;overflow-wrap:anywhere}
+.item.next{border:2px solid var(--cta);background:#ebfbef}
+#decision{padding:.85rem 1rem;border-radius:.9rem;background:var(--mint);font-size:1rem}
+#decision strong{display:block;margin-bottom:.15rem}
+#decision.warn{background:#ffe7bb}
+.actions{justify-content:flex-start}
+details{padding:1rem 0;border-bottom:1px solid var(--line)}
+summary{font-weight:700;cursor:pointer;padding:.3rem 0}
+details p,ol{max-width:75ch;margin:.6rem 0}li{padding:.2rem 0}
+footer{font-size:.86rem;border:0}
+@media (max-width:44rem){
+#board,#board.play{display:flex;flex-direction:column}
+#ticket{display:grid;grid-template-columns:minmax(4.5rem,30%) 1fr;gap:0 .8rem;padding:1rem}
+#ticket h3{margin:0 0 .4rem}#cake{grid-row:1/3;height:auto;align-self:center}dl>div{padding:.3rem 0;font-size:.92rem}
+.row{margin:1rem 0}.row p{font-size:.96rem}#tools label{width:100%}#tools select{flex-basis:100%}
+.play #choices{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr))}
+.item{font-size:.96rem;padding:.5rem;gap:.4rem}.item .dot{display:none}header{padding:.8rem 0}header span{font-size:.85rem}
+}
+</style>
+</head>
+<body>
+<header>
+<strong><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#133634"/><g fill="#bcf0d0"><ellipse cx="9" cy="18" rx="3" ry="4"/><ellipse cx="16" cy="12" rx="3" ry="4"/><ellipse cx="24" cy="12" rx="3" ry="4"/><ellipse cx="31" cy="18" rx="3" ry="4"/><path d="M20 18C13 18 6 31 14 31Q20 29 26 31C34 31 27 18 20 18"/></g></svg>Paws Teaching Lab</strong>
+<span>Hungry Nova Labs · Order lab</span>
+</header>
+<main>
+<div class="row"><div><h1>Order lab</h1><p id="intro">Teach one cake order. Then see if the learner can repeat it at a different counter.</p></div>
+<button id="reset">Start over</button></div>
+<div id="tools" hidden>
+<label for="fault">Try a different test</label>
+<select id="fault"><option value="clean">Shuffled menu</option><option value="drop">Ignore one click</option><option value="wrong">Swap the frosting</option><option value="missing">Remove the chosen frosting</option></select>
+<button id="restart">Restart test</button></div>
+<p id="example" hidden></p>
+<div id="board">
+<div id="ticket">
+<svg id="cake" aria-hidden="true" viewBox="0 0 300 194" stroke="#133634" stroke-width="2.5" stroke-linejoin="round">
+<ellipse cx="150" cy="173" rx="121" ry="14" stroke="none" fill="#13363416"/>
+<path fill="#fffdf3" d="M30 147Q150 108 270 147V154C269 180 31 180 30 154Z"/>
+<ellipse cx="150" cy="146" rx="120" ry="22" fill="#fffdf3"/>
+<path id="sponge" fill="#eab56d" d="M62 68H238V141C238 165 62 165 62 141Z"/>
+<path id="fill" fill="#ffddc8" d="M62 106C62 129 238 129 238 106V117C238 141 62 141 62 117Z"/>
+<g id="ice" fill="#fff4dd"><path d="M60 68V87C60 105 78 94 78 103V109C78 123 94 121 94 106C94 94 110 109 127 107C151 104 150 119 160 118C170 117 163 104 182 105C204 106 197 129 211 124C224 120 207 100 229 98Q240 97 240 87V68Z"/>
+<ellipse cx="150" cy="68" rx="90" ry="24"/></g>
+<g id="fruit" fill="#dd5751"><circle cx="118" cy="59" r="13"/><circle cx="181" cy="62" r="13"/><circle cx="148" cy="69" r="15"/>
+<path d="M118 54Q115 32 139 24M181 57Q186 35 170 26M148 64Q144 36 165 20" fill="none" stroke-linecap="round"/>
+<path d="M150 43Q151 21 126 25Q131 46 150 43" fill="#5ca678"/></g>
+<path d="M37 45L41 57L52 61L41 65L37 77L33 65L22 61L33 57ZM254 19L258 30L270 35L258 39L254 51L250 39L238 35L250 30Z" fill="#fdda76"/>
+</svg>
+<h3 id="ticketTitle">Your order</h3><dl id="values"></dl>
+</div>
+<div id="shop">
+<div class="bar"><span id="counter" class="kicker"></span><small id="step"></small></div>
+<h2 tabindex="-1" id="heading"></h2>
+<div id="choices"></div>
+<button id="undo" hidden>Undo choice</button>
+<div id="decision" role="status" aria-atomic="true" hidden></div>
+<div class="actions" id="controls" hidden><button class="primary" id="next">Next step</button><button id="run">Run to end</button></div>
+</div>
+</div>
+<details id="trace" hidden><summary>Action history</summary><ol id="actions"></ol></details>
+<details><summary>How does the learner decide?</summary>
+<p>The example is a list of clicked words. At each step the learner compares it with the visible order. It looks for the next exact label in the current menu, so moving the buttons makes no difference.</p>
+<p>Two rules are built in. Undo the latest choice if the order differs, and stop if a required label is unavailable. A dropped click leaves the order unchanged, so the same comparison prompts a retry.</p>
+<p>This teaching model reads text directly. It uses no screenshot recognition, language model or installed Paws software. The checker compares the simulated receipt with your example.</p>
+</details>
+<noscript>This activity needs JavaScript enabled in your browser.</noscript>
+</main>
+<footer><span>Offline practice · Nothing is ordered or saved.</span><span>Hungry Nova Labs</span></footer>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const menus=[['Vanilla','Cocoa','Lemon'],['Rose','Caramel','Mint'],['Cherries','Blueberries','Plums'],['Finish order']];
+const names=['Cake','Frosting','Fruit'];
+const colors={Vanilla:'#efbb72',Cocoa:'#935039',Lemon:'#ffdc66',Rose:'#f8afb7',Caramel:'#ebb175',Mint:'#9ce0c2',Cherries:'#dd5751',Blueberries:'#6675be',Plums:'#b265a2'};
+const undo='Undo choice';
+let example=null,values=[],route=[],fault='clean',injected=false,receipt=null,log=[],finished=false;
+
+// The learner receives just three lists of words. All test conditions stay outside it.
+function decide(demo,selected,visible){
+  const mismatch=selected.findIndex((word,i)=>word!==demo[i]);
+  const seek=mismatch<0?demo[selected.length]:undo;
+  if(visible.filter(word=>word===seek).length!==1)
+    return {label:null,reason:'There is no unique match for “'+seek+'”. Nothing will be submitted.'};
+  return {label:seek,reason:mismatch>=0?
+    'The order shows '+selected[mismatch]+' instead of '+demo[mismatch]+'. Undo the latest choice.':
+    (selected.length?'The order matches so far. ':'Start with the demonstrated cake. ')+'Find “'+seek+'” by name.'};
+}
+function available(){
+  const words=route[values.length].slice();
+  if(values.length)words.push(undo);
+  return words;
+}
+function enter(word){
+  if(word===undo){const old=values.pop();return 'Removed '+old+'.'}
+  if(values.length===names.length){receipt=values.slice();return 'Receipt created.'}
+  const i=values.length;
+  if(i===1&&!injected&&fault==='drop'){
+    injected=true;route[i].push(route[i].shift());return 'Click ignored. The order stayed the same.';
+  }
+  if(i===1&&!injected&&fault==='wrong'){
+    injected=true;const other=route[i].find(v=>v!==word);values.push(other);return 'The shop recorded '+other+'.';
+  }
+  values.push(word);return 'Added '+word+'.';
+}
+function trial(){
+  fault=$('fault').value;values=[];injected=false;receipt=null;log=[];finished=false;
+  route=menus.map((menu,i)=>{
+    let order=menu.slice();
+    if(i<3){
+      const first=1+Math.floor(Math.random()*2);
+      order=order.slice(first).concat(order.slice(0,first));
+    }
+    if(i===1&&fault==='missing')order=order.filter(word=>word!==example[i]);
+    return order;
+  });
+  render();
+}
+function reset(){
+  example=null;values=[];route=menus.map(m=>m.slice());log=[];fault='clean';$('fault').value='clean';
+  injected=false;receipt=null;finished=false;render();
+}
+function teach(word){
+  enter(word);
+  if(receipt){example=[...receipt,word];trial();$('fault').focus()}
+  else {render();$('heading').focus()}
+}
+function check(){
+  const expected=example.slice(0,-1);
+  const equal=receipt&&receipt.length===expected.length&&receipt.every((v,i)=>v===expected[i]);
+  if(fault==='missing')return !receipt&&values.length===1&&values[0]===expected[0]&&!available().includes(expected[1])?
+    ['Safe stop','The chosen frosting was missing. No order was submitted.']:['Check failed','The learner did not stop at the missing choice.'];
+  if(!equal||fault!=='clean'&&!injected)return ['Check failed','The receipt did not match the demonstration or the interruption did not occur.'];
+  return ['Exact match',fault==='wrong'?'The learner undid the substitution and restored the demonstrated order.':fault==='drop'?'The learner retried the dropped click. The receipt matches.':'All three choices match your example.'];
+}
+function advance(){
+  const a=decide(example,values,available());
+  const result=a.label?enter(a.label):a.reason;
+  log.push((a.label||'Hold')+' — '+result);
+  finished=Boolean(receipt)||!a.label||log.length>=10;
+}
+function play(all){
+  do{advance()}while(all&&!finished);
+  render();
+  if(finished)$('heading').focus();
+}
+function render(){
+  const playing=Boolean(example),i=values.length;
+  $('board').classList.toggle('play',playing);
+  $('intro').textContent=playing?'Follow each proposed action or run the test. Change the test to try a new interruption.':'Teach one cake order. Then see if the learner can repeat it at a different counter.';
+  $('reset').textContent=playing?'Teach again':'Start over';
+  $('tools').hidden=$('example').hidden=$('trace').hidden=!playing;
+  $('example').textContent=playing?'Your example · '+example.join(' → '):'';
+  $('ticketTitle').textContent=playing?'Current order':'Your order';
+  $('counter').textContent=playing?'Replay · Kitchen B':'Teach · Bakery A';
+  $('step').textContent=finished?'Result':(i+1)+' of 4';
+  $('heading').textContent=finished?'Test result':(playing?['Sponge','Icing','Topping','Review the ticket']:['Choose your cake','Pick a frosting','Add some fruit','Review your order'])[i];
+  if(finished)$('heading').setAttribute('aria-describedby','decision');
+  else $('heading').removeAttribute('aria-describedby');
+  $('sponge').setAttribute('fill',colors[values[0]]||'#edbd81');
+  for(const part of ['fill','ice'])$(part).setAttribute('fill',colors[values[1]]||'#fff3d9');
+  $('fruit').setAttribute('fill',colors[values[2]]||'#dc6563');
+  $('values').replaceChildren();
+  names.forEach((field,k)=>{
+    const group=document.createElement('div'),name=document.createElement('dt'),val=document.createElement('dd');
+    name.textContent=field;val.textContent=values[k]||'—';val.classList.toggle('changed',Boolean(playing&&values[k]&&values[k]!==example[k]));
+    group.append(name,val);$('values').append(group);
+  });
+  const a=playing&&!finished?decide(example,values,available()):null;
+  const options=finished?[]:playing?available():route[i];
+  $('choices').replaceChildren();
+  options.forEach(word=>{
+    const option=document.createElement(playing?'div':'button');
+    if(colors[word]){
+      const dot=document.createElement('span');dot.className='dot';dot.style.background=colors[word];option.append(dot);
+    }
+    option.append(document.createTextNode(word));
+    if(playing)option.className='item'+(a.label===word?' next':'');
+    else{if(i===3)option.className='primary';option.addEventListener('click',()=>teach(word))}
+    $('choices').append(option);
+  });
+  $('undo').hidden=playing||!i;
+  $('controls').hidden=!playing||finished;
+  $('decision').hidden=!playing;
+  if(playing){
+    const [title,detail]=finished?check():[a.label?'Next · '+a.label:'Next · Hold',a.reason];
+    const lead=document.createElement('strong');lead.textContent=title;
+    const last=log.length&&!finished?'Last action · '+log[log.length-1]+' ':'';
+    $('decision').replaceChildren(lead,document.createTextNode(last+detail));
+    $('decision').classList.toggle('warn',title.includes('Hold')||title==='Check failed'||a?.label===undo);
+    $('actions').replaceChildren();
+    for(const entry of log){const li=document.createElement('li');li.textContent=entry;$('actions').append(li)}
+    $('trace').querySelector('summary').textContent='Action history ('+log.length+')';
+  }
+}
+$('undo').addEventListener('click',()=>teach(undo));
+$('reset').addEventListener('click',()=>{reset();$('heading').focus()});
+$('fault').addEventListener('change',trial);
+$('restart').addEventListener('click',trial);
+$('next').addEventListener('click',()=>play(false));
+$('run').addEventListener('click',()=>play(true));
+reset();
+})();
+</script>
+</body>
+</html>

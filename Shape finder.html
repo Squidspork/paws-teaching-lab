@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none';connect-src 'none'">
+<title>Shape finder · Paws Teaching Lab</title>
+<style>
+*{box-sizing:border-box}:root{font:100%/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#133634;background:#f6f6ef;--green:#096b58;--muted:#4e6560;--mint:#bcf0d0;--line:#cfdbcf;--paper:#fffefa}
+body,h1,h2,h3,p{margin:0}header,main,footer{width:min(70rem,93%);margin:auto}
+.row,.brand,.actions,#verdict,#counts{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.row{justify-content:space-between}header{padding:1rem 0;border-bottom:1px solid #bdcdc3}
+.brand{font-size:1.17rem;letter-spacing:-.045em;font-weight:800;gap:.62rem}.brand svg{width:2.5rem}
+button,select{font:inherit;font-size:.95rem;line-height:1.28;font-weight:600;border:1px solid #afc4b8;border-radius:.7rem;background:var(--paper);color:inherit;cursor:pointer;min-height:2.65rem;padding:.55rem .85rem}
+button:not(:disabled):hover,select:not(:disabled):hover{background:#e7f7ed;border-color:#427563}button:disabled,select:disabled{opacity:.54;cursor:default}
+button.primary{background:var(--green);color:white;border-color:var(--green);font-weight:700}button.primary:not(:disabled):hover{background:#064d41}
+:focus-visible{outline:3px solid #1653ad;outline-offset:4px}[hidden]{display:none!important}
+.tiny,.badge{font:700 .74rem/1.4 ui-monospace,Menlo,monospace;letter-spacing:.077em;text-transform:uppercase;color:var(--green)}
+.badge{display:flex;align-items:center;gap:.45rem;margin-right:.4rem}.badge:before{content:"";width:.54rem;height:.54rem;border-radius:50%;background:#239264}
+.hero{padding:1.65rem 0 1.35rem}h1{font-size:clamp(1.95rem,4vw,3.06rem);line-height:1.1;letter-spacing:-.052em;margin:.36rem 0 .53rem;font-weight:780}
+.hero p,.hint,footer{color:var(--muted)}.hero p{font-size:1.05rem}.hint{font-size:.94rem}
+.layout{display:grid;grid-template-columns:minmax(17.5rem,.86fr) minmax(0,1.94fr);gap:1.25rem;align-items:start}
+.card,dialog{background:var(--paper);border:1px solid var(--line);border-radius:1.3rem;padding:1.22rem;box-shadow:0 3px 0 #1a30230a}
+h2{font-size:1.3rem;letter-spacing:-.036em;line-height:1.22}h3{font-size:1.05rem}
+.step{display:inline-grid;place-items:center;width:1.74rem;height:1.74rem;border-radius:50%;background:#163d37;color:#fff;font-size:.87rem;vertical-align:middle;margin-right:.43rem}
+#pick{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.95rem 0 .6rem}
+.tile{display:flex;flex-direction:column;align-items:center;gap:.11rem;font-size:.84rem;padding:.42rem .1rem .53rem;border:1px solid #cbdacf;background:#f9faf6}
+.tile canvas{width:clamp(2.85rem,4.3vw,3.6rem);height:auto}
+.tile[aria-pressed=true],#custom[aria-pressed=true]{border-color:var(--green);background:#dcf7e6;box-shadow:inset 0 0 0 1px var(--green)}
+.wide{width:100%}#custom{display:flex;align-items:center;gap:.5rem;justify-content:center;border-style:dashed}
+#teach{margin-top:.74rem;min-height:3.08rem;font-size:1.02rem}
+#compare{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+input[type=range]{width:100%;accent-color:var(--green);margin:.7rem 0;display:block}
+#minimumVal{font:700 1.05rem ui-monospace,monospace;color:#08644d}
+.runs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7rem,100%),1fr));gap:.5rem;margin-top:.85rem}.runs button{padding:.5rem .25rem}#batch{background:#173d37;color:white}
+#batch:not(:disabled):hover{background:#245b52}
+#board{padding:1.1rem}.topline{padding:.15rem .08rem 1rem}
+#field{display:block;width:100%;height:auto;border-radius:.96rem;background:#e9f3ed;border:1px solid #cadcd3}
+#shuffle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+select{padding-right:.3rem}#verdict{padding:.98rem .25rem .1rem;min-height:5.3rem}
+.icon{flex-shrink:0;width:2.7rem;height:2.7rem;border-radius:50%;display:grid;place-items:center;background:#deede5}
+#verdict[data-type=ok] .icon{background:#baf3cb}#verdict[data-type=bad] .icon{background:#ffdfb8}
+#score{margin-left:auto;text-align:right;font:700 1.25rem ui-monospace,monospace;color:#164438}
+#score small{display:block;font:600 .75rem/1.4 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted)}
+svg{display:block}#summary{margin-top:1.25rem}#summary h2{padding-bottom:.2rem}
+#counts{margin-top:.8rem}#counts b{font-size:1.12rem}
+#trials{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:.36rem;margin:1rem 0 .65rem}
+#trials button{padding:.5rem .1rem;font:700 .88rem ui-monospace,monospace;background:#dbf3e7}
+#trials button.fail{background:#ffe2c2;border-color:#ac6139}#trials button[aria-pressed=true]{outline:3px solid #183f3c;outline-offset:1px}
+#review{margin:.65rem 0}
+details{border-top:1px solid #c8d4cc;margin:1.2rem 0 .8rem;padding:.95rem 0 0}
+summary{font-weight:700;cursor:pointer;min-height:2.2rem}details p{max-width:76ch;margin:.45rem 0 1rem}
+footer{padding:.4rem 0 2rem;font-size:.86rem}
+dialog{width:min(24rem,94vw);color:#133634}dialog::backdrop{background:#123d39a8}
+#pixels{display:grid;grid-template-columns:repeat(9,1fr);margin:1rem auto;max-width:min(18rem,55vh);gap:1px}
+#pixels button{padding:0;background:#e3f0e6;border-radius:.19rem;border:1px solid #c6dbd0;aspect-ratio:1;min-height:1.5rem;min-width:1.5rem}
+#pixels button[aria-pressed=true]{background:#183f3c}
+#pixels button:focus-visible{z-index:1;outline-offset:0}#editor .row{gap:.3rem}#editor button{font-size:.89rem}
+progress{width:100%;accent-color:var(--green)}#twin{accent-color:var(--green);width:1.08rem;height:1.08rem;vertical-align:middle}#guard{display:block;margin:.7rem 0}
+@media(max-width:61rem){.layout{grid-template-columns:17.5rem minmax(0,1fr);gap:.8rem}.card{padding:1rem}#trials{grid-template-columns:repeat(10,minmax(0,1fr))}.badge{display:none}}
+@media(max-width:46rem){header{padding:.7rem 0;gap:.5rem}.brand{font-size:1rem}.brand svg{width:2.25rem}.layout{display:flex;flex-direction:column;align-items:stretch}.hero{padding:1.22rem 0}.hero p{font-size:.98rem}.tile canvas{width:2.72rem}#trials{grid-template-columns:repeat(6,minmax(0,1fr))}#score{margin:0;text-align:left;font-size:1rem}#score small{display:inline;margin-left:.3rem}.icon{display:none}.actions{gap:.4rem}#actions>*{flex:1}#actions{width:100%}}
+@media(max-width:24rem){.card,#board{padding:.8rem}#trials{grid-template-columns:repeat(5,minmax(0,1fr))}button,select{padding:.5rem .58rem}}
+@media(pointer:coarse){button,select{min-height:2.8rem}}
+#reviewBox{margin-bottom:.8rem;padding:.72rem;background:#e8f4ef;border-radius:.7rem}
+#reviewContext{flex:1 1 13rem}#reviewContext,#reason,#result,#settings,footer,.brand,.tiny,button,h1,h2,h3,.tile{overflow-wrap:anywhere}
+#stop{margin:.6rem 0}#score{margin-left:0}
+#verdict>div[role=status]{flex:1 1 12rem}#field{display:block}
+#editor{padding:min(1.2rem,4vw);overflow:auto;max-height:94vh;max-height:94dvh}
+#pixels{grid-template-columns:repeat(9,minmax(24px,1fr));min-width:224px;max-width:min(18rem,max(224px,55vh))}
+#pixels button{min-height:24px;min-width:24px}
+#pixels button:focus-visible{outline:3px solid #1759ce;outline-offset:-2px}
+#pixels button[aria-pressed=true]:focus-visible{outline-color:#ffb952}
+@media(forced-colors:active){button[aria-pressed=true]{border:3px solid Highlight}#pixels button[aria-pressed=true]{background:Highlight;forced-color-adjust:none}}
+@media(max-width:30rem){#actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr))}#pick{grid-template-columns:repeat(auto-fit,minmax(min(4.4rem,100%),1fr))}#actions select{width:100%}.card,#board{padding:min(.85rem,4vw)}.layout>*{min-width:0}#trials{grid-template-columns:repeat(auto-fit,minmax(min(3rem,100%),1fr))}}
+</style></head><body>
+<header class="row"><div class="brand"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="17" fill="#123b34"/><g fill="#bef8d3"><ellipse cx="12" cy="23" rx="4.3" ry="6" transform="rotate(-30 12 23)"/><ellipse cx="21" cy="15" rx="4.2" ry="6.3"/><ellipse cx="32" cy="15" rx="4.2" ry="6.3"/><ellipse cx="40" cy="23" rx="4.3" ry="6" transform="rotate(30 40 23)"/><path d="M15 34Q25 14 37 34Q41 45 26 41Q11 45 15 34"/></g></svg>Paws Teaching Lab</div>
+<div class="actions"><span class="badge">Offline</span><button id="open">Open lesson</button><button id="save">Save lesson</button><input id="file" type="file" hidden accept=".json,application/json"></div></header>
+<main>
+<div class="hero"><div class="tiny">Hungry Nova Labs &nbsp; / &nbsp; Shape finder</div>
+<h1>Teach Paws to spot a shape.</h1><p>Show one example, shuffle the board and see when Paws chooses to wait.</p></div>
+<noscript>Open this file with JavaScript enabled to use the offline lab.</noscript>
+<div class="layout"><section class="card">
+<h2><span class="step">1</span>Pick an example</h2>
+<div id="pick" role="group" aria-label="Example shapes"></div>
+<button id="custom" class="wide" aria-haspopup="dialog" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 15 12-12 5 5-12 12-6 1ZM13 6l5 5"/></svg>Draw your own</button>
+<button id="teach" class="primary wide">Teach Paws</button>
+<div id="compare">
+<div class="row"><label for="minimum"><b>Minimum match</b></label><span id="minimumVal">85%</span></div>
+<input id="minimum" type="range" min="50" max="100" step="1" value="85" aria-describedby="why">
+<p class="hint" id="why">A higher cutoff rejects more lookalikes but can miss real targets.</p>
+<label id="guard"><input type="checkbox" id="twin" checked> Wait on close matches</label>
+<div class="runs"><button id="batch" disabled>Run 30 tests</button><button id="speed" disabled>Time 30 finds</button></div>
+</div></section>
+<section class="card" id="board"><div class="row topline"><h2 tabindex="-1" id="boardTitle" aria-describedby="reviewContext result reason score"><span class="step">2</span>Test the lesson</h2>
+<div id="actions" class="actions"><select id="mode" aria-label="Board challenge" disabled><option value="move">Move it</option><option value="small">Shrink it</option><option value="fake">Lookalike only</option><option value="twins">Two copies</option><option value="empty">Remove it</option></select>
+<button id="shuffle" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h3c4 0 8 14 12 14h3m-3-3 3 3-3 3M3 19h3c1 0 2-1 4-4m4-6c2-3 3-4 5-4h2m-3-3 3 3-3 3"/></svg>Shuffle</button></div></div>
+<div id="reviewBox" class="row" hidden><p id="reviewContext" class="hint"></p><button id="backResults">Back to results</button></div><canvas id="field" width="720" height="432" role="img" aria-label="Practice board"></canvas>
+<div id="verdict"><div class="icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="m18 18 7 7"/></svg></div>
+<div role="status" aria-atomic="true"><h3 id="result">Ready for a lesson</h3><p id="reason" class="hint">Choose a shape and press Teach Paws.</p></div><div id="score"></div></div>
+</section></div>
+<section class="card" id="summary" hidden><div class="row"><div><h2 tabindex="-1" id="summaryTitle" aria-describedby="settings">Test results</h2><p class="hint" id="settings"></p></div><div class="actions"><button id="repeat">Repeat boards</button><button id="csv">Save results</button></div></div>
+<button id="stop" hidden>Stop tests</button><progress id="progress" max="30" value="0" hidden aria-label="Test progress"></progress><div id="counts" role="status"></div>
+<div id="trials" role="group" aria-label="Inspect test results"></div><p id="review"></p><p class="hint">Pick a number to inspect that result. Adjust the cutoff or wait rule, then repeat the same boards.</p></section>
+<details><summary>How does this version of Paws work?</summary>
+<p>Teach Paws saves one 72 × 72 pixel example in memory. A browser detector compares brightness patterns at several sizes, then checks the strongest candidates at full resolution. It compares the pixel differences with the contrast in your example. It receives a picture of the board without the answer key. A solid box marks the predicted tile. We check whether its center falls within 32 board pixels of the real tile center on each axis. A hollow or off-center drawing can leave that point blank. No outside app is controlled.</p>
+<p>A score measures visual similarity. Scores are rounded down to tenths of a percent. Two candidates within 13 percentage points of each other trigger a wait when the wait rule is on. A lookalike is a changed copy, so choosing it counts as a mistake. A correct wait matters as much as finding a single target.</p>
+<p>Run 30 tests uses six boards per challenge. Time 30 finds gives the detector a single moving target on each board. The time measures matching in this tab and excludes drawing, screen capture and real mouse input. This educational implementation runs separately from the Paws desktop product.</p>
+<p>Save lesson downloads a JSON file with the symbol and settings. Open lesson restores it. Results stay in this tab unless you save a CSV. Changing the example clears the previous scorecard. Closing the tab clears unsaved work.</p></details>
+</main><footer class="row"><span>Hungry Nova Labs · Teaching edition 0.1</span><span>Runs on this device. No account or connection required.</span></footer>
+<dialog id="editor" aria-labelledby="drawTitle"><h2 id="drawTitle">Draw your shape</h2><p class="hint">Tap squares to flip them. Use at least three. Arrow keys move between squares. A distinctive silhouette is easier to find.</p><div id="pixels" role="group" aria-label="Drawing grid"></div><div class="row"><button id="clear">Clear</button><button id="cancel">Cancel</button><button class="primary" id="apply">Use drawing</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), W=720,H=432,bg='#eaf4ee',ink='#193b39';
+const names=['Paw','Star','Heart','Bolt','Leaf','Planet','Mushroom','Fish','Moon','Flower','Drawing'];
+const modes={move:'Move it',small:'Shrink it',fake:'Lookalike only',twins:'Two copies',empty:'Remove it'};
+function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+const ctx=c=>c.getContext('2d',{willReadFrequently:true});
+function draw(c,i,bits){
+ c.save();c.lineJoin=c.lineCap='round';
+ function shape(s,color,outline=3){const p=new Path2D(s);if(color){c.fillStyle=color;c.fill(p)}if(outline){c.strokeStyle=ink;c.lineWidth=outline;c.stroke(p)}}
+ function oval(x,y,w,h,color,rot=0,border=3){c.beginPath();c.ellipse(x,y,w,h,rot,0,Math.PI*2);c.fillStyle=color;c.fill();if(border){c.strokeStyle=ink;c.lineWidth=border;c.stroke()}}
+ const gold='#ffbe45',orange='#fc824c',pink='#ff7779',green='#49c397',blue='#62b8ec',purple='#ae91eb',milk='#fff9df';
+ switch(i){
+ case 0:
+ for(const [x,y,r] of [[14,31,-.45],[28,19,-.2],[44,19,.2],[58,31,.45]])oval(x,y,6,8.4,orange,r);
+ shape('M16 53Q17 47 24 42Q35 23 47 41Q62 52 53 60Q49 64 36 60Q16 66 16 53Z',orange);break;
+ case 1:shape('M36 7L45 26L65 29L50 44L54 64L36 54L18 64L22 44L7 29L27 26Z',gold);shape('M30 32L35 22',null,3);break;
+ case 2:shape('M36 62 Q3 41 8 24 Q16 4 36 22Q55 3 64 24Q69 41 36 62Z',pink);oval(20,27,3.4,5,milk,.63,0);break;
+ case 3:shape('M31 8H56L41 30H60L21 65L29 41H12Z',gold);break;
+ case 4:shape('M14 54 Q4 22 60 9 Q65 64 14 54Z',green);shape('M9 63L46 26M26 46L25 31M35 37L47 37',null,3);break;
+ case 5:oval(36,36,22,22,purple);shape('M14 34Q-6 50 17 48Q40 44 61 28Q70 19 56 23L54 20Q72 14 67 30Q48 52 14 55Q-7 54 12 31Z',milk,2.3);oval(29,26,4,3,milk,-.65,0);break;
+ case 6:shape('M27 36H45L50 56Q49 66 36 65Q21 66 22 57Z',milk);shape('M7 37Q8 13 36 8Q61 8 65 37Q58 45 36 42Q12 45 7 37Z',pink);
+ for(const [x,y] of [[20,30],[36,19],[51,30]])oval(x,y,4.5,4.5,milk,0,0);break;
+ case 7:shape('M51 30L65 20L62 51L50 42Q26 62 6 36Q29 11 51 30Z',blue);oval(21,33,2.6,2.6,ink,0,0);shape('M32 27Q37 36 32 45',null,2.4);break;
+ case 8:shape('M45 8Q22 39 61 50Q42 74 17 53Q-3 22 30 9Z',gold);break;
+ case 9:for(let j=0;j<6;j++)oval(36+17*Math.cos(j*Math.PI/3),36+17*Math.sin(j*Math.PI/3),12,10,pink,j*Math.PI/3);oval(36,36,10,10,gold);break;
+ default:c.fillStyle=ink;for(let j=0;j<81;j++)if(bits[j]==='1')c.fillRect(9+j%9*6,9+Math.floor(j/9)*6,6,6)
+ }
+ c.restore()
+}
+function stamp(id,bits,fill=true){
+ const c=canvas(72,72),g=ctx(c);if(fill){g.fillStyle=bg;g.fillRect(0,0,72,72)}
+ draw(g,id,bits);return c
+}
+function shuffle(a,r){for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
+function random(s){return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296}}
+// Only the evaluator sees the identity and placement of symbols.
+function scene(id,bits,mode,key){
+ const c=canvas(W,H),g=ctx(c),r=random(key);
+ g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle='#cfdfd6';
+ for(let y=12;y<H;y+=24)for(let x=12;x<W;x+=24){g.beginPath();g.arc(x,y,1,0,7);g.fill()}
+ const spots=shuffle(Array.from({length:12},(_,j)=>[90+180*(j%4)+Math.floor(r()*57)-28,72+144*Math.floor(j/4)+Math.floor(r()*33)-16]),r);
+ const count=({move:1,small:1,empty:0,fake:0,twins:2})[mode],truth=[],info=[];
+ const others=shuffle(Array.from({length:10},(_,i)=>i).filter(i=>i!==id),r);
+ for(let k=0;k<9;k++){
+   const positive=k<count,decoy=mode==='fake'&&k===0,index=positive||decoy?id:others.pop();
+   const [x,y]=spots[k],sz=positive&&mode==='small'?54:72;
+   const sym=stamp(index,bits,false);
+   if(decoy){
+    const p=ctx(sym);p.lineCap='round';
+    p.strokeStyle=ink;p.lineWidth=10;p.beginPath();p.moveTo(12,57);p.lineTo(59,14);p.stroke();
+    p.strokeStyle='#fff5d6';p.lineWidth=5;p.stroke()
+   }
+   g.drawImage(sym,x-sz/2,y-sz/2,sz,sz);
+   if(positive)truth.push([x,y]);
+   info.push((decoy?'Crossed-out ':'')+names[index]+' at '+x+', '+y)
+ }
+ return {c,truth,alt:info.join('. ')}
+}
+// The detector gets pixels only. Downsample 3 × 3 cells and compare centered brightness patterns.
+function gray(im){
+ const {width:w,height:h,data:d}=im, out=new Float32Array(w*h/9);let k=0;
+ for(let y=0;y<h;y+=3)for(let x=0;x<w;x+=3){
+  let s=0;for(let j=0;j<3;j++)for(let a=0;a<3;a++){let u=4*((y+j)*w+x+a);s+=d[u]*.299+d[u+1]*.587+d[u+2]*.114}
+  out[k++]=s/9
+ }return out
+}
+function train(example){
+ const ref=gray(example),background=ref[0];
+ const input=canvas(example.width,example.height);ctx(input).putImageData(example,0,0);
+ return [24,18,21,27].map(n=>{
+  const scale=canvas(3*n,3*n);
+  ctx(scale).drawImage(input,0,0,3*n,3*n);
+  const pattern=fullGray(read(scale)),energy=pattern.reduce((s,v)=>s+(v-background)**2,0);
+  const t=new Float32Array(n*n);let m=0,sq=0;
+  for(let j=0;j<n*n;j++){
+   const u=(j%n+.5)*24/n-.5,v=(Math.floor(j/n)+.5)*24/n-.5;
+   const x=Math.max(0,Math.min(22,Math.floor(u))),y=Math.max(0,Math.min(22,Math.floor(v))),f=u-x,g=v-y,a=x+y*24;
+   let z=(1-g)*((1-f)*ref[a]+f*ref[a+1])+g*((1-f)*ref[a+24]+f*ref[a+25]);
+   t[j]=z;m+=z;sq+=z*z
+  }
+  m/=n*n;for(let j=0;j<t.length;j++)t[j]-=m;
+  return {n,t,m,background,pattern,energy,norm:Math.sqrt(Math.max(0,sq-n*n*m*m))}
+ })
+}
+function detect(model,image,cut,guard){
+ const w=image.width/3,h=image.height/3,d=gray(image),step=w+1;
+ const sum=new Float64Array(step*(h+1)),sq=new Float64Array(sum.length);
+ for(let y=0;y<h;y++){let s=0,q=0;for(let x=0;x<w;x++){
+  let p=(y+1)*step+x+1,z=d[y*w+x];s+=z;q+=z*z;sum[p]=sum[p-step]+s;sq[p]=sq[p-step]+q
+ }}
+ const hits=[];
+ for(const {n,t,norm,m,background} of model){
+  if(norm<.01)continue;
+  for(let y=0;y<=h-n;y++)for(let x=0;x<=w-n;x++){
+   const a=y*step+x,b=a+n,c=a+n*step,e=c+n;
+   const s=sum[e]-sum[b]-sum[c]+sum[a],q=sq[e]-sq[b]-sq[c]+sq[a],v=q-s*s/(n*n);
+   if(v<.12*norm*norm)continue;
+   let dot=0,k=0;
+   for(let j=0;j<n;j++){let u=(y+j)*w+x;for(let i=0;i<n;i++)dot+=d[u+i]*t[k++]}
+   const sim=Math.min(1,dot/(norm*Math.sqrt(v)));
+   // Check which is closer, the learned shape or its plain background.
+   if(sim>.16 && 2*(dot+(m-background)*s)>norm*norm+n*n*(m*m-background*background))
+    hits.push({score:sim,x:3*(x+n/2),y:3*(y+n/2),size:n*3})
+  }
+ }
+ hits.sort((a,b)=>b.score-a.score);
+ const precise=refine(image,hits,model);
+ const first=precise[0]||null,other=first&&precise.find(p=>Math.hypot(first.x-p.x,first.y-p.y)>60);
+ let why=!first?'none':first.score<cut?'weak':guard&&other&&first.score-other.score<=.13?'tie':'pick';
+ return {first,other:other||null,why,point:why==='pick'?[first.x,first.y]:null}
+}
+// Recheck a few local maxima against the full image. A downsampled template
+// can hide small edits, and moving a tiny symbol one pixel can change its score.
+function fullGray(im){
+ const v=new Float32Array(im.width*im.height),src=im.data;
+ for(let i=0;i<v.length;i++){let k=i*4;v[i]=.299*src[k]+.587*src[k+1]+.114*src[k+2]}
+ return v
+}
+function refine(image,ranking,model){
+ const pixels=fullGray(image),w=image.width,h=image.height,refined=[];
+ for(const {n,pattern,energy} of model){
+  const size=n*3,peaks=[];
+  for(const hit of ranking){
+   if(hit.size!==size || peaks.some(p=>Math.hypot(hit.x-p.x,hit.y-p.y)<size*.68))continue;
+   peaks.push(hit);
+   let lowest=Infinity,best=null;
+   for(let y=hit.y-size/2-3;y<=hit.y-size/2+3;y++){
+    if(y<0||y>h-size)continue;
+    for(let x=hit.x-size/2-3;x<=hit.x-size/2+3;x++){
+     if(x<0||x>w-size)continue;
+     let err=0,k=0;
+     for(let j=0;j<size&&err<lowest;j++){
+      let p=(y+j)*w+x;
+      for(let i=0;i<size;i++){const z=pattern[k++]-pixels[p+i];err+=z*z}
+     }
+     if(err<lowest){
+      lowest=err;best={x:x+size/2,y:y+size/2,size,score:Math.max(0,1-Math.sqrt(err/Math.max(1,energy)))}
+     }
+    }
+   }
+   if(best&&best.score>0)refined.push(best);
+   if(peaks.length===4)break
+  }
+ }
+ return refined.sort((a,b)=>b.score-a.score)
+}
+const read=c=>ctx(c).getImageData(0,0,c.width,c.height), pct=n=>(Math.floor(n*1000)/10).toFixed(1)+'%';
+let id=0,bits='0'.repeat(81),model=null,layout=251,batch=null,busy=false;
+function settings(){return {cut:+$('minimum').value/100,guard:$('twin').checked}}
+function trial(mode,key,config){
+ const board=scene(id,bits,mode,key),im=read(board.c),start=performance.now();
+ const pick=detect(model,im,config.cut,config.guard);
+ const ms=performance.now()-start,point=pick.point,t=board.truth;
+ const match=point&&t.length===1&&Math.abs(point[0]-t[0][0])<=32&&Math.abs(point[1]-t[0][1])<=32;
+ return {mode,key,...pick,...config,ms,truth:t,action:point?(match?'Found':'Wrong pick'):t.length===1?'Missed':'Correct wait',pass:!!match||(!point&&t.length!==1)}
+}
+function message(title,note,type=''){
+ $('result').textContent=title;$('reason').textContent=note;$('verdict').dataset.type=type
+}
+function paint(run=null){
+ $('reviewBox').hidden=true;$('reviewContext').textContent='';
+ const board=scene(id,bits,run?run.mode:'move',run?run.key:layout);
+ const g=ctx($('field'));g.drawImage(board.c,0,0);$('score').replaceChildren();
+ $('field').setAttribute('aria-label','Shapes with pixel coordinates. '+board.alt);
+ if(!run){message('Ready for a lesson','Choose a shape and press Teach Paws.');return}
+ const {first,other,why,action,pass,truth,point,cut}=run;
+ function mark(o,color,dash=[]){
+  if(!o)return;
+  let n=o.size+14;
+  g.save();g.strokeStyle=color;g.lineWidth=4;g.setLineDash(dash);
+  g.strokeRect(o.x-n/2,o.y-n/2,n,n);g.restore()
+ }
+ if(point)mark(first,pass?'#08715d':'#b13e1d');
+ if(why==='tie'){mark(first,'#856116',[8,4]);mark(other,'#856116',[8,4])}
+ if(!pass&&truth.length===1)mark({x:truth[0][0],y:truth[0][1],size:72},'#98391b',[7,5]);
+ const note=why==='pick'? pass?'Tile center at '+point[0]+', '+point[1]+'.':truth.length===2?run.guard?'The scores were too far apart to trigger a wait.':'Both copies match. Turn on the wait rule.':'A different shape passed the cutoff.':
+ why==='tie'?'Two close scores. Second match '+pct(other.score)+'.':
+ why==='none'?'No candidate passed both visual checks.':'Best match fell below '+Math.round(cut*100)+'%.';
+ message(action+' · '+names[id],note,pass?'ok':'bad');
+ const sub=document.createElement('small');sub.textContent='Best match';
+ $('score').append(first?pct(first.score):'—',sub)
+}
+function update(fresh=false){
+ if(batch)$('review').textContent='Results use the recorded settings. Repeat boards to apply changes.';
+ $('minimumVal').textContent=$('minimum').value+'%';$('minimum').setAttribute('aria-valuetext',$('minimumVal').textContent);
+ if(!model)return;
+ if(fresh)layout=seed();
+ paint(trial($('mode').value,layout,settings()));
+ for(const b of $('trials').children)b.setAttribute('aria-pressed','false')
+}
+function pick(n){
+ id=n;model=null;batch=null;$('summary').hidden=true;
+ for(const [j,b] of Array.from($('pick').children).entries())b.setAttribute('aria-pressed',String(n===j));
+ $('custom').setAttribute('aria-pressed',String(n===10));
+ $('custom').replaceChildren();
+ if(n===10){let t=stamp(id,bits,false);t.style.width='2rem';t.setAttribute('aria-hidden','true');$('custom').append(t,'Edit my drawing')}
+ else $('custom').append('＋  Draw your own');
+ $('teach').textContent='Teach Paws · '+names[id];
+ for(let k of ['mode','shuffle','batch','speed'])$(k).disabled=true;
+ $('mode').value='move';paint();$('trials').replaceChildren()
+}
+function teach(){
+ model=train(read(stamp(id,bits)));
+ for(let k of ['mode','shuffle','batch','speed'])$(k).disabled=false;
+ $('mode').value='move';$('teach').textContent='Teach again · '+names[id];
+ update(true);if(matchMedia('(max-width:46rem)').matches)$('boardTitle').focus()
+}
+for(let i=0;i<6;i++){
+ const b=document.createElement('button'),art=stamp(i,bits,false);art.setAttribute('aria-hidden','true');
+ b.className='tile';b.append(art,names[i]);b.onclick=()=>pick(i);$('pick').append(b)
+}
+$('teach').onclick=teach;$('shuffle').onclick=()=>update(true);$('mode').onchange=()=>update(true);
+$('minimum').oninput=()=>update();$('twin').onchange=()=>update();
+function setPixel(b,v){b.setAttribute('aria-pressed',String(v))}
+for(let j=0;j<81;j++){
+ const b=document.createElement('button');b.setAttribute('aria-label','Row '+(1+Math.floor(j/9))+', column '+(j%9+1));
+ b.tabIndex=j===0?0:-1;
+ b.onfocus=()=>{for(const p of $('pixels').children)p.tabIndex=p===b?0:-1};
+ b.addEventListener('keydown',e=>{
+  const move={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1};
+  if(!Object.hasOwn(move,e.key))return;
+  e.preventDefault();let k=j+move[e.key];
+  if(k>=0&&k<81&&(Math.abs(k-j)>1||Math.floor(k/9)===Math.floor(j/9)))$('pixels').children[k].focus()
+ });
+ b.onclick=()=>{setPixel(b,b.getAttribute('aria-pressed')!=='true');checkDraw()};$('pixels').append(b)
+}
+function checkDraw(){$('apply').disabled=$('pixels').querySelectorAll('[aria-pressed=true]').length<3}
+function drawing(s){Array.from($('pixels').children).forEach((b,i)=>setPixel(b,s[i]==='1'));checkDraw()}
+$('custom').onclick=()=>{drawing(bits);$('editor').showModal();$('pixels').querySelector('[tabindex="0"]').focus()};
+$('clear').onclick=()=>drawing('');$('cancel').onclick=()=>$('editor').close();
+$('apply').onclick=()=>{bits=Array.from($('pixels').children,b=>b.getAttribute('aria-pressed')==='true'?'1':'0').join('');$('editor').close();pick(10);$('teach').focus()};
+function inspect(j){
+ const r=batch.runs[j];layout=r.key;$('mode').value=r.mode;
+ paint(r);
+ Array.from($('trials').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)));
+ $('review').textContent='Board '+(j+1)+' · '+modes[r.mode]+' · '+r.action+' · '+r.ms.toFixed(1)+' ms. Showing saved settings.';
+ $('reviewContext').textContent='Saved board '+(j+1)+' · '+modes[r.mode]+' · '+r.ms.toFixed(1)+' ms · '+Math.round(100*r.cut)+'% cutoff · Wait rule '+(r.guard?'on':'off');
+ $('reviewBox').hidden=false;
+ $('backResults').onclick=()=>{$('trials').children[j].focus()};
+ $('boardTitle').focus();$('board').scrollIntoView({block:'start'})
+}
+function scorecard(prev){
+ const a=batch.runs,n=a.filter(v=>v.pass).length,dt=a.map(v=>v.ms).sort((a,b)=>a-b);
+ $('summaryTitle').textContent=n+' of 30 correct';
+ $('settings').textContent=(batch.speed?'Speed run · ':'Mixed boards · ')+names[id]+' · '+Math.round(100*a[0].cut)+'% cutoff · Wait rule '+(a[0].guard?'on':'off')+(prev?' · Previous score '+prev.runs.filter(v=>v.pass).length+'/30':'');
+ $('counts').replaceChildren();$('trials').replaceChildren();
+ for(const type of ['Found','Missed','Correct wait','Wrong pick','Median scan','95th percentile']){
+  const s=document.createElement('span'),v=document.createElement('b');v.textContent=type==='Median scan'?((dt[14]+dt[15])/2).toFixed(1)+' ms':type==='95th percentile'?dt[28].toFixed(1)+' ms':a.filter(t=>t.action===type).length;
+  s.append(type+' ',v);$('counts').append(s)
+ }
+ a.forEach((r,j)=>{
+   const b=document.createElement('button');b.textContent=(j+1)+(r.pass?'':'!');
+   b.setAttribute('aria-label',b.textContent+' '+modes[r.mode]+', '+r.action);
+   b.setAttribute('aria-pressed','false');if(!r.pass)b.className='fail';
+   b.onclick=()=>inspect(j);$('trials').append(b)
+ });
+ $('review').textContent=n<30?'An exclamation mark flags a mistake.':'Try a higher cutoff to see whether it misses any targets.'
+}
+let stopRequested=false;
+$('stop').onclick=()=>{stopRequested=true};
+async function test(repeat,speed=false){
+ if(!model||busy)return;
+ const prev=repeat?batch:null;
+ const plan=prev?prev.plan:shuffle(Array.from({length:30},(_,j)=>({mode:speed?'move':Object.keys(modes)[j%5],key:seed()})),random(seed()));
+ const config=settings(),runs=[];
+ const locks=Array.from(document.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled)'));
+ busy=true;stopRequested=false;$('reviewBox').hidden=true;
+ $('reviewContext').textContent='';paint(trial($('mode').value,layout,config));
+ $('summary').hidden=false;$('progress').hidden=false;$('progress').value=0;
+ for(let b of locks)b.disabled=true;$('stop').hidden=false;$('stop').disabled=false;
+ $('summaryTitle').textContent='Testing 30 boards';$('summaryTitle').focus();
+ for(const k of ['review','trials','settings','counts'])$(k).replaceChildren();
+ try{
+  let lastBreak=0;
+  for(const row of plan){
+   if(!lastBreak||performance.now()-lastBreak>=34){await new Promise(done=>setTimeout(done,4));lastBreak=performance.now()}
+   if(stopRequested){
+    if(batch){scorecard(null);$('review').textContent='Test stopped. Showing your last complete results.'}
+    else{$('summary').hidden=true;message('Test stopped','No partial score was saved.')}
+    return
+   }
+   runs.push(trial(row.mode,row.key,config));$('progress').value=runs.length
+  }
+  batch={plan,runs,speed:prev?prev.speed:speed};scorecard(prev);$('summaryTitle').focus()
+ }finally{
+  busy=false;for(let b of locks)b.disabled=false;$('progress').hidden=true;$('stop').hidden=true;
+  if(stopRequested)(batch?$('summaryTitle'):$('batch')).focus()
+ }
+}
+$('speed').onclick=()=>test(false,true);$('batch').onclick=()=>test(false);$('repeat').onclick=()=>test(true);
+function save(name,content,mime){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=name;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('csv').onclick=()=>{
+ let rows=['board,shape,challenge,seed,cutoff,wait_rule,targets,action,pass,best,second,x,y,matching_ms'];
+ batch.runs.forEach((r,i)=>rows.push([i+1,names[id],r.mode,r.key,r.cut,r.guard,r.truth.length,r.action,r.pass,r.first?.score??'',r.other?.score??'',...(r.point||['','']),r.ms].join(',')));
+ save('Paws-results.csv',rows.join('\r\n')+'\r\n','text/csv')
+};
+$('save').onclick=()=>save('Paws-'+names[id]+'.json',JSON.stringify({version:1,shape:id,bits:id===10?bits:null,minimum:+$('minimum').value,wait:$('twin').checked},null,2),'application/json');
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const f=$('file').files[0];$('file').value='';if(!f||busy)return;
+ try{
+  if(f.size>4096)throw Error();
+  const d=JSON.parse(await f.text());
+  if(d.version!==1||![0,1,2,3,4,5,10].includes(d.shape)||!Number.isInteger(d.minimum)||d.minimum<50||d.minimum>100||typeof d.wait!=='boolean'||
+    (d.shape===10?(typeof d.bits!=='string'||!/^[01]{81}$/.test(d.bits)||d.bits.split('1').length<4):d.bits!==null))throw Error();
+  if(busy)return;
+  bits=d.bits||'0'.repeat(81);$('minimum').value=d.minimum;$('twin').checked=d.wait;pick(d.shape);teach()
+ }catch{$('score').replaceChildren();message('Couldn’t open that lesson','Choose a small JSON file saved by this lab.','bad')}
+};
+pick(0);
+</script></body></html>

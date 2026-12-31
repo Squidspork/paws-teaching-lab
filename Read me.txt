@@ -1,0 +1,46 @@
+Paws Teaching Lab 0.1  /  Hungry Nova Labs
+
+Unzip the whole folder. Double-click Start here.html in a desktop browser.
+If your viewer only shows text, open the extracted HTML file in a browser.
+Keep the files together. Use Back to return to the menu.
+
+No account, installation or connection is needed. The practice board is the
+only screen the shape detector sees. Saving a lesson or a CSV is optional.
+Close the tab to reset. Only open lesson files you intended to select.
+
+1. CAN YOU TEACH IT YOUR OWN SHAPE?
+Open Shape finder. Click Draw your own. Tap squares to make a letter or a
+symbol. Choose Use drawing and Teach Paws. Shuffle a few times. Try Two
+copies, then turn off Wait on close matches. Which choice is safer?
+Use arrow keys to move between drawing cells and Space to toggle them.
+Save lesson to keep the design. Try Open lesson with Arrow.json as well.
+
+2. CAN YOU MAKE IT FAIL?
+At an 85% minimum match, run 30 tests. Check the marked trials. Change
+the minimum to 100% and press Repeat boards. The same boards appear
+again. Save results after each run for a before-and-after comparison.
+The wait rule checks if the two best candidate locations score within 13
+percentage points. Similarity is a visual score and can be misleading.
+
+3. CAN IT RECOVER?
+Open Order lab and demonstrate one cake. Select Swap the frosting.
+Before each Next step, predict the next choice. Try removing the frosting
+and check that the order stays unfinished. Teach a different cake.
+The example supplies the order. The program supplies the undo and stop
+rules. This exercise reads labels directly, without a camera or AI service.
+
+4. WHAT ARE WE TIMING?
+Time 30 finds runs the shape detector on 30 single-target images and
+reports matching time. Median is the middle of the sorted times. The
+95th percentile is near the slow end. Misses are still timed. The CSV
+contains one row per trial and the seed used to create the board.
+Keep your lesson JSON with the CSV to identify a custom drawing.
+The detector predicts the center of the square tile, which can be blank
+for hollow or off-center artwork. Art and scan times vary by browser.
+Aim test times your own clicks on 30 rings after a starting click.
+These workloads have different clocks. Do not compare those times
+with one another or with published computer-use speed results.
+
+This is the offline teaching edition. It does not install or modify the
+desktop product, update model weights, control other apps, or send data
+to Hungry Nova Labs. The source is inside each HTML file.

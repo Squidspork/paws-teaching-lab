@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Paws • Aim test</title>
+<style>
+*{box-sizing:border-box}
+:root{font:100%/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142e42;background:#f5f6ef;--blue:#204e76;--lime:#c4fc67;--dim:#506571}
+body{margin:0}
+main{width:min(73rem,94%);margin:clamp(1rem,4vh,3.2rem) auto 2rem}
+header,section,footer,.stats,.brand,.meta,.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{padding-bottom:1rem;border-bottom:1px solid #c4cfc9}
+.brand{gap:.65rem;font-size:1.12rem;font-weight:750;letter-spacing:-.03em}
+.brand svg{width:2rem;height:2rem}
+.meta{font:650 .73rem ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;gap:.5rem;color:#385968}
+.meta:before{content:"";height:.55rem;width:.55rem;background:#388069;border-radius:50%}
+section{margin:1.45rem 0 1.3rem;gap:1rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,1.1rem + 2.6vw,3.25rem);line-height:1;font-weight:750;letter-spacing:-.05em;margin-bottom:.55rem}
+p,footer{color:var(--dim)}
+.stats{gap:clamp(1.3rem,4vw,3.5rem);margin:0}
+dt{font-size:.78rem;font-weight:650;letter-spacing:.04em;color:#506571}
+dd{margin:0;font-variant-numeric:tabular-nums;font-size:1.64rem;font-weight:700;letter-spacing:-.04em}
+dd span{font-size:1rem;color:var(--dim);font-weight:500}
+#arena{background:var(--blue);border-radius:1.45rem;height:clamp(20rem,55vh,36rem);height:clamp(20rem,55dvh,36rem);position:relative;overflow:hidden;isolation:isolate;cursor:crosshair;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#arena:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#ffffff24 1px,transparent 1.1px);background-size:32px 32px;background-position:center}
+#arena:after{content:"";position:absolute;inset:16px;border:1px solid #ffffff29;border-radius:.7rem;pointer-events:none}
+#progress{background:var(--lime);height:5px;width:100%;transform:scaleX(0);transform-origin:left top;position:absolute;top:0;left:0}
+button{font:inherit;font-weight:650;cursor:pointer;padding:.6rem 1.1rem;border-radius:3rem;color:inherit;border:1px solid #98a9ad;background:transparent;min-height:2.75rem}
+button:hover{background-color:#e3eae5}
+button:focus-visible{outline:3px solid #0d619d;outline-offset:4px}
+#target{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);padding:0;min-height:0;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle,var(--blue) 5.6px,var(--lime) 6.4px 19.6px,var(--blue) 20.4px);cursor:crosshair;z-index:1}
+#target:focus-visible{outline-color:var(--lime)}
+#prompt{position:absolute;top:calc(50% + 3.4rem);left:0;width:100%;text-align:center;color:white;pointer-events:none;font-weight:600}
+#finish{position:absolute;inset:0;display:grid;place-content:center;text-align:center;justify-items:center;cursor:default;color:white;z-index:2;padding:1.2rem;gap:.6rem}
+#finish strong{font-size:clamp(2.6rem,2rem + 3vw,5rem);line-height:1;letter-spacing:-.05em;color:var(--lime)}
+#finish p{color:#f2f7fa}
+#again{color:#152f45;background:var(--lime);border:0;margin-top:.85rem}
+#again:focus-visible{outline-color:white}
+[hidden]{display:none!important}
+footer{margin:1rem 0;font-size:.93rem;gap:.75rem}
+footer p{flex:1 1 16rem}
+#note{padding-top:1rem;border-top:1px solid #c4cfc9;font-size:.88rem}
+#note b{color:#142e42}
+@media(max-width:40rem){
+main{width:92%}section{margin:1rem 0}.stats{width:100%;justify-content:flex-start}
+#arena{height:clamp(17rem,48vh,32rem);height:clamp(17rem,48dvh,32rem)}
+header{gap:.5rem}.meta{font-size:.65rem}.brand{font-size:1rem}footer{font-size:.85rem}
+}
+#arena{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+#finish{overflow:auto;align-content:safe center;justify-content:safe center;overflow-wrap:anywhere}
+#finish strong{font-size:clamp(1.65rem,7vw,4.4rem)}
+#prompt{overflow-wrap:anywhere}
+@media (max-height:460px){#finish{padding:.5rem;gap:.25rem}#finish h2{font-size:1.15rem}#again{margin:0}#prompt{top:calc(50% + 2.5rem)}}
+@media (forced-colors:active){#target{border:5px solid ButtonText}}
+</style>
+</head>
+<body>
+<main><noscript>Enable JavaScript in your browser to run the local exercise.</noscript>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#163b57"/><g fill="#c4fc67"><ellipse cx="9" cy="18" rx="3.1" ry="4"/><ellipse cx="16" cy="12" rx="3.3" ry="4.5"/><ellipse cx="24" cy="12" rx="3.3" ry="4.5"/><ellipse cx="31" cy="18" rx="3.1" ry="4"/><path d="M20 18C15 18 8 27 11 30Q13 33 18 31Q20 30 22 31Q27 33 29 30C32 27 25 18 20 18Z"/></g></svg>Nova Pup Paws</div>
+<div class="meta">Local practice</div>
+</header>
+<section aria-label="Round">
+<div><h1>Aim test</h1><p>Hit 30 targets in a row. Each hit reveals the next one.</p></div>
+<dl class="stats"><div><dt>Hits</dt><dd><b id="hits">0</b> <span>/ 30</span></dd></div><div><dt>Misses</dt><dd id="misses">0</dd></div><div><dt>Average</dt><dd><b id="average">–</b> <span>ms</span></dd></div></dl>
+</section>
+<div id="arena" role="group" aria-label="Target area">
+<div id="progress"></div>
+<button id="target" aria-label="Start round" aria-describedby="help"></button>
+<p id="prompt" role="status">Hit the ring to start</p>
+<div id="finish" hidden>
+<h2 id="resultTitle">Time per target</h2>
+<strong id="result"></strong>
+<p id="summary" role="status"></p>
+<button id="again" aria-describedby="resultTitle result summary">Try again</button>
+</div>
+</div>
+<footer><p id="help">The first ring starts the clock. Misses cost time. Keyboard activation counts as a separate practice mode.</p><button id="reset">Reset round</button></footer>
+<p id="note"><b>Private session.</b> Times include the wait for each new target to appear. Switching tabs or resizing during a round cancels it.</p>
+</main>
+<script>
+'use strict';
+(()=>{
+const el=id=>document.getElementById(id);
+const arena=el('arena'), target=el('target'), finish=el('finish'), prompt=el('prompt');
+const n=30;
+const seed=crypto.getRandomValues(new Uint32Array(1))[0] || 1729;
+let state=seed,roundSeed=seed, phase='ready', keyboard=false, times=[], log=[], missed=0, previous=0, start=0, w,h, x,y;
+function random(){
+ state^=state<<13; state^=state>>>17; state^=state<<5;
+ return (state>>>0)/4294967296;
+}
+function score(){
+ el('hits').textContent=times.length;
+ el('misses').textContent=missed;
+ el('average').textContent=times.length?Math.round((previous-start)/times.length):'–';
+ el('progress').style.transform='scaleX('+(times.length/n)+')';
+}
+function reset(message='Hit the ring to start',focus=true){
+ phase='ready';times=[];log=[];missed=0;keyboard=false;
+ finish.hidden=true;target.hidden=false;prompt.hidden=false;
+ target.setAttribute('aria-label','Start round');
+ target.style.left='50%';target.style.top='50%';prompt.textContent=message;
+ delete finish.dataset.record;
+ score();if(focus)target.focus({preventScroll:true});
+}
+function next(){
+ let nx,ny;
+ let tries=0;do{
+   nx=48+Math.floor(random()*(w-96));
+   ny=48+Math.floor(random()*(h-96));
+ }while(++tries<50 && Math.hypot(nx-x,ny-y)<Math.min(100,w/4,h/4));
+ x=nx;y=ny;
+ target.style.left=x+'px';target.style.top=y+'px';
+}
+function complete(){
+ phase='done';
+ const mean=(previous-start)/n;
+ target.hidden=true;finish.hidden=false;
+ el('resultTitle').textContent=keyboard?'Keyboard practice':'Time per target';
+ el('result').textContent=mean.toFixed(1)+' ms';
+ el('summary').textContent='30 hits  ·  '+missed+' '+(missed===1?'miss':'misses')+'  ·  '+((previous-start)/1000).toFixed(2)+' s total';
+ finish.dataset.record=JSON.stringify({keyboard,seed:roundSeed,width:w,height:h,elapsed:previous-start,mean,log});
+ el('again').focus();
+}
+arena.addEventListener('click',event=>{
+ if(phase==='done'||!event.isTrusted)return;
+ const now=performance.now();
+ const rect=arena.getBoundingClientRect();
+ const px=event.clientX-rect.left,py=event.clientY-rect.top;
+ if(phase==='ready'){
+   if(event.target!==target)return;
+   if(rect.width<120 || rect.height<150){prompt.textContent='Enlarge the window to begin.';return}
+   if(rect.top<0||rect.bottom>innerHeight)arena.scrollIntoView({block:'center',behavior:'instant'});
+   w=rect.width;h=rect.height;x=w/2;y=h/2;keyboard=event.detail===0;
+   roundSeed=state>>>0;
+   previous=start=performance.now();phase='run';prompt.hidden=true;
+   target.setAttribute('aria-label','Hit target');
+   next();return;
+ }
+ if(Math.abs(rect.width-w)>.5||Math.abs(rect.height-h)>.5){reset('Size changed. Hit to restart',false);return}
+ const key=event.detail===0;
+ keyboard=keyboard||key;
+ const hit=event.target===target&&(key||Math.hypot(x-px,y-py)<=32);
+ log.push({index:times.length+1,x,y,px,py,hit,dt:now-previous,t:now-start});
+ if(hit){times.push(now-previous);previous=now;if(times.length<n)next()}
+ else missed++;
+ score();if(times.length===n)complete();
+});
+el('reset').addEventListener('click',()=>reset());
+el('again').addEventListener('click',()=>reset());
+document.addEventListener('keydown',e=>{if(e.key==='Escape')reset()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='run')reset('Round cancelled. Hit to restart',false)});
+window.addEventListener('resize',()=>{if(phase==='run')reset('Size changed. Hit to restart',false)});
+})();
+</script>
+</body>
+</html>
+
