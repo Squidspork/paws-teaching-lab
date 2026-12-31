@@ -1,0 +1,21 @@
+# Local settings, credentials and operating system files
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.key
+*.p12
+*.pfx
+*.pem
+*.log
+.vscode/
+.idea/
+
+# Keep local lessons, exports and release archives out of commits
+*.csv
+*.json
+!/Arrow.json
+*.zip
+/private/
+/work/
+/outputs/

@@ -1,4 +1,4 @@
-Paws Teaching Lab 0.1.1  /  Hungry Nova Labs
+Paws Teaching Lab 0.1.2  /  Hungry Nova Labs
 
 Unzip the whole folder. Double-click Start here.html in a desktop browser.
 If your viewer only shows text, open the extracted HTML file in a browser.
@@ -12,9 +12,16 @@ LICENSE
 
 You can study, modify and teach with this kit for free for noncommercial
 purposes. Get prior written permission from Hungry Nova Labs for any
-commercial use. Keep preview copies within your closed class, study group
-or review team. Include LICENSE.txt and the original credits with copies.
-See LICENSE.txt for the full terms and how to request permission.
+commercial use. Include LICENSE.txt and the original credits with copies.
+Mark any changes and their date. See LICENSE.txt for full sharing terms.
+GitHub Issues are public. Omit personal and confidential details.
+
+SAFE USE
+
+Open lesson files only from people you trust. Use Open lesson for JSON.
+This kit needs no passwords, access keys, extra programs or permissions.
+Keep browser protections on. Get official copies and report problems at
+https://github.com/Squidspork/paws-teaching-lab/security/policy
 
 1. CAN YOU TEACH IT YOUR OWN SHAPE?
 Open Shape finder. Click Draw your own. Tap squares to make a letter or a
