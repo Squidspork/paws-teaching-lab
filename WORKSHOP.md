@@ -1,6 +1,8 @@
-# Paws Teaching Lab 0.1 Workshop Challenge Sheet
+# Paws Teaching Lab 0.1.1 Workshop Challenge Sheet
 
-Extract Paws-Teaching-Lab-0.1.zip. Keep the six files together. Open Start here.html in a desktop browser. Use Back to return to the menu. No account or connection is needed.
+Extract `Paws-Teaching-Lab-0.1.1.zip`. Keep all seven files together, including [LICENSE.txt](LICENSE.txt). Open Start here.html in a desktop browser. Use Back to return to the menu. No account or connection is needed.
+
+Noncommercial teaching and learning are free. Commercial use requires prior written permission from Hungry Nova Labs. See the license for sharing terms.
 
 ## Step 1 Draw a shape and test a prediction
 

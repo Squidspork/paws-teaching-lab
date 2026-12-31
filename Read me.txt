@@ -1,4 +1,4 @@
-Paws Teaching Lab 0.1  /  Hungry Nova Labs
+Paws Teaching Lab 0.1.1  /  Hungry Nova Labs
 
 Unzip the whole folder. Double-click Start here.html in a desktop browser.
 If your viewer only shows text, open the extracted HTML file in a browser.
@@ -7,6 +7,14 @@ Keep the files together. Use Back to return to the menu.
 No account, installation or connection is needed. The practice board is the
 only screen the shape detector sees. Saving a lesson or a CSV is optional.
 Close the tab to reset. Only open lesson files you intended to select.
+
+LICENSE
+
+You can study, modify and teach with this kit for free for noncommercial
+purposes. Get prior written permission from Hungry Nova Labs for any
+commercial use. Keep preview copies within your closed class, study group
+or review team. Include LICENSE.txt and the original credits with copies.
+See LICENSE.txt for the full terms and how to request permission.
 
 1. CAN YOU TEACH IT YOUR OWN SHAPE?
 Open Shape finder. Click Draw your own. Tap squares to make a letter or a

@@ -1,0 +1,83 @@
+Hungry Nova Labs Educational License
+Version 1.0
+Paws Teaching Lab
+Copyright (c) 2026 Hungry Nova Labs
+
+1. What this covers
+
+This license covers the Paws Teaching Lab code, documentation, practice
+artwork and example lessons supplied with this license (the "Kit"). Hungry
+Nova Labs grants these permissions only for rights it can license. No
+other Hungry Nova Labs software, model weights or services are included.
+
+2. Free learning and teaching
+
+Hungry Nova Labs grants you a worldwide, nonexclusive, royalty-free
+license to run, study, copy, modify and demonstrate the Kit, in whole or
+in part, for noncommercial learning, teaching and research. You may also
+share original or modified copies free of charge for those purposes,
+subject to section 3.
+
+Examples include personal experiments, student projects, study groups,
+free community workshops and noncommercial academic research. Ordinary
+classes at public or nonprofit schools and universities qualify even if
+the school charges general tuition or the teacher receives a salary.
+Selling a course or workshop that uses the Kit requires written permission.
+
+3. Sharing copies
+
+Keep this license and the existing copyright and attribution notices with
+each copy or substantial excerpt. Identify your changes and the date if
+you modify the Kit. Pass along the same terms for the covered material.
+Recipients receive their permissions directly from Hungry Nova Labs.
+
+While Hungry Nova Labs distributes this version as a private preview,
+share copies only within a closed class, study group or review team.
+You may demonstrate the Kit publicly for noncommercial education. Public
+posting of the Kit or its source files requires written permission until
+Hungry Nova Labs releases this version publicly. This license grants no
+access to private accounts or repositories.
+
+4. Commercial permission
+
+Get prior written permission from Hungry Nova Labs before any commercial
+use of the Kit or a modified version. Commercial use means use directed
+toward financial gain or business advantage, including when the end user
+pays nothing. The classroom exception in section 2 applies.
+
+Examples include charging for copies or licenses, using the Kit in a paid
+course, monetized tutorial or sponsored promotion, building it into a
+product or hosted service for a business, using it for client work, or
+using it for internal corporate training or commercial product development.
+
+To request permission, contact Hungry Nova Labs directly. If you have
+repository access, you can open a request at
+https://github.com/Squidspork/paws-teaching-lab/issues/new
+If you received a copy offline, ask your provider to forward your request
+to Hungry Nova Labs. Include the intended use, the version, who will use
+it and how it will be distributed. Omit confidential details. A request
+or a lack of response does not grant permission. Written approval must
+come from an authorized representative of Hungry Nova Labs.
+
+5. Your work and other rights
+
+You may apply what you learn to independent projects, even commercially.
+This license places no restrictions on your own drawings, original
+lesson data, observations or exported scores. You may share those freely.
+Any Kit material you copy into an export, including the supplied sample
+lesson, remains subject to this license.
+
+Nothing here limits fair use, fair dealing or other rights you have under
+applicable law. You may credit Hungry Nova Labs by name. This license
+grants no trademark rights or permission to imply endorsement. All rights
+not expressly granted are reserved.
+
+6. Compliance and warranty
+
+Your permissions under this license end if you breach its terms. This
+does not terminate the rights of other recipients who comply with them.
+
+To the fullest extent allowed by law, the Kit is provided "as is" without
+warranties, including warranties of merchantability, fitness for a
+particular purpose or noninfringement. To that same extent, Hungry Nova
+Labs is not liable for damages arising from use of the Kit.
